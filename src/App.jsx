@@ -7,7 +7,6 @@ const [All_data, All_set_data] = useState([])
 const[loader,set_loader]  = useState(true)
 const[search,setsearch] = useState("")
  function Reducer(state,action) {
-  console.log("call",action)
   if(action.type =="add"){
        if(state.includes(action.id)){
         let filter = state.filter((item)=>item!==action.id)
@@ -34,7 +33,6 @@ get()
 useEffect(()=>{
   const timmer = setTimeout(() => {
   const filter = All_data.filter((item)=>item.author.toLowerCase().includes(search.toLowerCase()))
-console.log(filter)
 if(filter.length>0){
 set_data(filter)
 }else{
@@ -48,12 +46,10 @@ useEffect(()=>{
        localStorage.setItem("likes", JSON.stringify(state))
       } 
   },[state])
-console.log(data)
 useEffect(() => {
 let get_likes = JSON.parse(localStorage.getItem("likes"))||[]
  dispatch(get_likes)
 }, [])
-console.log(All_data)
    return (
     <>
     <div className="hero_div">
